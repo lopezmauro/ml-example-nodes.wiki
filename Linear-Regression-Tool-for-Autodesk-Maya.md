@@ -1,6 +1,6 @@
 Welcome to the **Linear Regression Tool**! This tool allows you to train a Linear Regression model with Elastic Net regularization directly in Autodesk Maya and generate a custom node that embeds the trained model for real-time inference.
 
-
+![](https://github.com/lopezmauro/ml-example-nodes/blob/main/images/regression_ui.png)
 ---
 
 ## Features
@@ -31,13 +31,13 @@ Welcome to the **Linear Regression Tool**! This tool allows you to train a Linea
 
 Linear Regression is a simple and widely used machine learning algorithm for modeling the relationship between a dependent variable (target) and one or more independent variables (inputs). It works by fitting a linear equation to the observed data:
 
-\[ y = w_1x_1 + w_2x_2 + \dots + w_nx_n + b \]
+$y = w_1x_1 + w_2x_2 + \dots + w_nx_n + b$
 
 Here:
-- \( y \): Predicted output (target attribute).
-- \( x_1, x_2, \dots, x_n \): Input attributes.
-- \( w_1, w_2, \dots, w_n \): Weights (learned parameters).
-- \( b \): Bias term (intercept).
+- $y$ : Predicted output (target attribute).
+- $x_1, x_2, \dots, x_n$ : Input attributes.
+- $w_1, w_2, \dots, w_n$ : Weights (learned parameters).
+- $b$ : Bias term (intercept).
 
 The algorithm minimizes the error between predicted and actual values, usually measured using Mean Squared Error (MSE).
 
@@ -50,7 +50,7 @@ Regularization is a technique used to prevent overfitting by adding a penalty to
 ### L1 Regularization (Lasso):
 L1 adds the absolute value of weights as a penalty term to the loss function:
 
-\[ \text{Loss} = \text{MSE} + \alpha \sum |w| \]
+$\text{Loss} = \text{MSE} + \alpha \sum |w|$
 
 - Encourages sparsity by setting some weights to zero.
 - Useful for feature selection.
@@ -58,7 +58,7 @@ L1 adds the absolute value of weights as a penalty term to the loss function:
 ### L2 Regularization (Ridge):
 L2 adds the square of the weights as a penalty term to the loss function:
 
-\[ \text{Loss} = \text{MSE} + \alpha \sum w^2 \]
+$\text{Loss} = \text{MSE} + \alpha \sum w^2$
 
 - Encourages smaller weights but does not eliminate them.
 - Helps distribute the influence among features.
@@ -66,7 +66,7 @@ L2 adds the square of the weights as a penalty term to the loss function:
 ### Elastic Net:
 Elastic Net combines L1 and L2 regularization:
 
-\[ \text{Loss} = \text{MSE} + \alpha \left( \text{L1 ratio} \times \sum |w| + (1 - \text{L1 ratio}) \times \sum w^2 \right) \]
+$\text{Loss} = \text{MSE} + \alpha \left( \text{L1 ratio} \times \sum |w| + (1 - \text{L1 ratio}) \times \sum w^2 \right)$
 
 - Balances feature selection (L1) and weight distribution (L2).
 - Controlled by the `L1 Ratio` parameter.
@@ -80,16 +80,16 @@ By using Elastic Net, this tool achieves a balance between simplicity (sparse we
 ### What is Normalization?
 Normalization scales input data to have a mean of 0 and a standard deviation of 1. This process ensures that all features contribute equally to the training process, regardless of their original scale. The formula for normalization is:
 
-\[ x_{\text{normalized}} = \frac{x - \mu}{\sigma} \]
+$x_{\text{normalized}} = \frac{x - \mu}{\sigma}$
 
 Here:
-- \( x \): Original data value.
-- \( \mu \): Mean of the data.
-- \( \sigma \): Standard deviation of the data.
+- $x$ : Original data value.
+- $\mu$: Mean of the data.
+- $\sigma$: Standard deviation of the data.
 
 For denormalizing the output, the process is reversed:
 
-\[ x_{\text{original}} = x_{\text{normalized}} \cdot \sigma + \mu \]
+$x_{\text{original}} = x_{\text{normalized}} \cdot \sigma + \mu$
 
 ### Why Normalize?
 1. **Improved Convergence**: Many optimization algorithms, like gradient descent, converge faster when features are on similar scales.
@@ -151,7 +151,9 @@ By storing the mean and standard deviation in the custom node, the tool ensures 
 ## Node Details
 
 The generated node contains:
-- **Weights and Bias**: Learned parameters from the trained model.
+- **Input connections**: The input attributes are connected as source for the node features.
+- **Output connections**: The target attributes are connected as destination for the node output values.
+- **Weights and Bias**: Stored learned parameters from the trained model.
 - **Normalization Parameters**: Mean and standard deviation for input normalization and output denormalization.
 
 ---
@@ -176,15 +178,6 @@ The generated node contains:
 
 ---
 
-## Future Improvements
-
-Planned enhancements include:
-- Support for additional regression models.
-- Visual debugging of input-output relationships.
-- Batch processing for larger datasets.
-
----
-
 ## License
 
 This tool is open-source and available under the MIT License. Contributions are welcome!
@@ -193,5 +186,5 @@ This tool is open-source and available under the MIT License. Contributions are 
 
 ## Contact
 
-If you encounter issues or have suggestions, feel free to create an issue on GitHub or contact me directly.
+If you encounter issues or have suggestions, feel free to create an issue on GitHub or contact me directly on [Blue Sky](https://blskyl.ink/Vincentzaraek)
 
