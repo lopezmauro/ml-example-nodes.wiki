@@ -1,5 +1,3 @@
-# Linear Regression Tool for Autodesk Maya
-
 Welcome to the **Linear Regression Tool**! This tool allows you to train a Linear Regression model with Elastic Net regularization directly in Autodesk Maya and generate a custom node that embeds the trained model for real-time inference.
 
 
