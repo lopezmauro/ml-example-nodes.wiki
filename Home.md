@@ -5,6 +5,8 @@ This repository provides a collection of machine learning-based nodes designed t
 Each node is designed with simplicity in mind, focusing on practical use cases such as linear regression, PCA for blendshapes, and other useful applications for rigging and animation. The goal is to provide a framework for experimentation, learning, and extending the capabilities of Maya through machine learning.
 
 Explore the nodes, contribute, or customize them for your own projects to enhance your Maya workflows with the power of machine learning!
+
+
 ---
 
 ## License
