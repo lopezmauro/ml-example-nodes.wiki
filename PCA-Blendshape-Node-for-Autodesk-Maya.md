@@ -52,12 +52,13 @@ To use the trained PCA model for inference (e.g., reconstructing or approximatin
 * $\mu$ : Mean vector of the original data.
 
 This reconstructs the original data from its principal component representation.
-**PCA Weights**: Represents the weights of each principal component for each data point. These weights capture how much each data point contributes to the principal components.
-**PCA Components**: Represents the principal components themselves, which are the directions of maximum variance in the data.
-**Mean**: Represents the mean of the original data, which is added back to the reconstructed data to shift it back to the original data space.
-In essence, this line combines the principal components weighted by their respective contributions to reconstruct an approximation of the original data.
+* **PCA Weights**: Represents the weights of each principal component for each data point. These weights capture how much each data point contributes to the principal components.
+* **PCA Components**: Represents the principal components themselves, which are the directions of maximum variance in the data.
+* **Mean**: Represents the mean of the original data, which is added back to the reconstructed data to shift it back to the original data space.
 
-2. Shape weighting: $\hat{X}_{scaled} = S \odot \hat{X}$
+In essence, this function combines the principal components weighted by their respective contributions to reconstruct an approximation of the original data. Since the components are sorted, we can choose how many components preserve and how much variation discard
+
+2. After the shapes are reconstructed, we need to apply the Shape weighting: $\hat{X}_{scaled} = S \odot \hat{X}$
 
 * $\hat{X}_{scaled}$ : Scaled reconstructed data matrix.
 * $S$: Diagonal matrix of shape weights.
@@ -65,8 +66,8 @@ In essence, this line combines the principal components weighted by their respec
 * $\hat{X}$ : Reconstructed data matrix.
 
 This scales the reconstructed data based on a set of shape weights to activate only the shapes with weight different to zero.
-**shapes Weights**: A vector or array containing scaling factors for each shape of the reconstructed data.
-**the Element-wise product** allows for adjusting the scale or magnitude of the reconstructed data for each data point independently
+* **shapes Weights**: A vector or array containing scaling factors for each shape of the reconstructed data.
+* **the Element-wise product** allows for adjusting the scale or magnitude of the reconstructed data for each data point independently
 
 In the context of blendshapes, PCA inference allows real-time manipulation of the mesh using a reduced set of PCA components while maintaining accurate reconstructions.
 
