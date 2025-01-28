@@ -102,13 +102,27 @@ By storing the mean and standard deviation in the custom node, the tool ensures 
 
 ## Installation
 
-1. Clone or download this repository.
-2. Copy the tool files to your Maya scripts directory.
-3. Open Maya and run the tool's main script to launch the UI.
+1. Clone the repository:
+    ```bash
+    git clone https://github.com/yourusername/ml-example-nodes.git
+    ```
+2. Copy the Python files to your Maya scripts directory, or **Add Repository to System Path** using `sys.path.append`.
+    ```python
+    import sys
+    sys.path.append('path/to/your/repo')
+    ```
 
 ---
 
 ## User Interface (UI)
+
+1. Open Maya and load the script editor.
+2. To open the Regression UI execute:
+```python
+import nodes_ui
+nodes_ui.regrssion_ui()
+```
+3. Select the input attributes, set the output attribute, and create the Regression node.
 
 ### Input Attributes
 - Add attributes from your scene to serve as inputs.
