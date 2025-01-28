@@ -75,7 +75,7 @@ By using Elastic Net, this tool achieves a balance between simplicity (sparse we
 
 ---
 
-## Why is Normalization Important?
+## Data Normalization
 
 ### What is Normalization?
 Normalization scales input data to have a mean of 0 and a standard deviation of 1. This process ensures that all features contribute equally to the training process, regardless of their original scale. The formula for normalization is:
