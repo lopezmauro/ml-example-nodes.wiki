@@ -40,7 +40,30 @@ Here:
 - $b$ : Bias term (intercept).
 
 The algorithm minimizes the error between predicted and actual values, usually measured using Mean Squared Error (MSE).
+```python
+# Disclaimer: This code was generated with the assistance of an AI. It is intended for explanatory purposes only and is not guaranteed to function correctly
+import numpy as np
+class LinearRegression:
+    def __init__(self):
+        self.weights = None
+        self.bias = None
 
+    def fit(self, X, y, learning_rate=0.01, epochs=1000):
+        n_samples, n_features = X.shape
+        self.weights = np.zeros(n_features)
+        self.bias = 0
+
+        for _ in range(epochs):
+            y_pred = np.dot(X, self.weights) + self.bias
+            error = y_pred - y
+
+            # Gradient descent updates
+            self.weights -= learning_rate * (2/n_samples) * np.dot(X.T, error)
+            self.bias -= learning_rate * (2/n_samples) * np.sum(error)
+
+    def predict(self, X):
+        return np.dot(X, self.weights) + self.bias
+```
 ---
 
 ## What is L1 and L2 Regularization?
@@ -72,7 +95,35 @@ $\text{Loss} = \text{MSE} + \alpha \left( \text{L1 ratio} \times \sum |w| + (1 -
 - Controlled by the `L1 Ratio` parameter.
 
 By using Elastic Net, this tool achieves a balance between simplicity (sparse weights) and stability (reduced overfitting).
+```python
+# Disclaimer: This code was generated with the assistance of an AI. It is intended for explanatory purposes only and is not guaranteed to function correctly
+class ElasticNetRegression:
+    def __init__(self, alpha=1.0, l1_ratio=0.5):
+        self.alpha = alpha
+        self.l1_ratio = l1_ratio
+        self.weights = None
+        self.bias = None
 
+    def fit(self, X, y, learning_rate=0.01, epochs=1000):
+        n_samples, n_features = X.shape
+        self.weights = np.zeros(n_features)
+        self.bias = 0
+
+        for _ in range(epochs):
+            y_pred = np.dot(X, self.weights) + self.bias
+            error = y_pred - y
+
+            # Elastic Net penalty
+            l1_penalty = self.alpha * self.l1_ratio * np.sign(self.weights)
+            l2_penalty = self.alpha * (1 - self.l1_ratio) * self.weights
+
+            # Gradient descent updates
+            self.weights -= learning_rate * ((2/n_samples) * np.dot(X.T, error) + l1_penalty + l2_penalty)
+            self.bias -= learning_rate * (2/n_samples) * np.sum(error)
+
+    def predict(self, X):
+        return np.dot(X, self.weights) + self.bias
+```
 ---
 
 ## Data Normalization
@@ -90,7 +141,23 @@ Here:
 For denormalizing the output, the process is reversed:
 
 $x_{\text{original}} = x_{\text{normalized}} \cdot \sigma + \mu$
+```python
+# Disclaimer: This code was generated with the assistance of an AI. It is intended for explanatory purposes only and is not guaranteed to function correctly
+class Normalizer:
+    def __init__(self):
+        self.mean = None
+        self.std = None
 
+    def fit(self, X):
+        self.mean = np.mean(X, axis=0)
+        self.std = np.std(X, axis=0)
+
+    def transform(self, X):
+        return (X - self.mean) / self.std
+
+    def inverse_transform(self, X_normalized):
+        return X_normalized * self.std + self.mean
+```
 ### Why Normalize?
 1. **Improved Convergence**: Many optimization algorithms, like gradient descent, converge faster when features are on similar scales.
 2. **Equal Contribution**: Prevents features with larger scales from dominating the training process.
